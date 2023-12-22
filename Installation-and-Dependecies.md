@@ -24,6 +24,5 @@ tqdm v4.19.6
 
 After these dependencies are installed, simply clone the repository or download the release. 
 
-To run CRUSH, you may want to make the tool directly executable. e.g. sudo chmod +x CRUSH/CRUSH_v1.0
-
-Alternatively, you can call up CRUSH using bash. e.g. bash CRUSH/CRUSH_v1.0
+To run CRUSH, you may want to make the tool directly executable. e.g. sudo chmod +x CRUSH/CRUSH_v1.0 and/or add to your PATH.
+Then try: CRUSH/CRUSH_v1.0 --help
