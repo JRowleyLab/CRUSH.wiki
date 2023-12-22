@@ -1,7 +1,5 @@
 ### Installation
 
-### How to install CRUSH
-
 _Dependencies_
 
 Ensure you have the following dependencies in your PATH. We list the version numbers that we used in development, but other versions of these dependencies will likely work fine.
