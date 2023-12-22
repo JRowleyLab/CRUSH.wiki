@@ -1,6 +1,4 @@
-### How to use CRUSH
-
-_Required files:_
+### Required files
 
 **HIC**
 
