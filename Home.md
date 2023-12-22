@@ -1,6 +1,6 @@
 Welcome to the CRUSH wiki!
 
-![](/examples/figures/CRUSH_logo.jpg)
+![](https://github.com/JRowleyLab/CRUSH/blob/main/examples/figures/CRUSH_logo.jpg)
 
 ### What is CRUSH?
 
@@ -8,7 +8,7 @@ CRUSH (Compartmental Refinement for Ultraprecise Stratification within Hi-C) is 
 
 ### How does CRUSH work?
 
-![CRUSH](/examples/figures/CRUSHdiag.png)
+![](https://github.com/JRowleyLab/CRUSH/blob/main/examples/figures/CRUSHdiag.png)
 
 CRUSH is actually pretty simple! It iteratively walks through resolutions from coarsest to finest so that the coarse-bin compartment status can help inform the finer bins. It is also based on the notion that loci in the A compartment will interact with _loci_ that have features that correlate with A compartment status, and vice-versa for the B compartment. These _initialization states_ can be exceptionally loosely defined. Indeed the defaults use gene annotations and GC content, which loosely correlate with A and B compartments. While walking through each resolution, CRUSH refines the initialization states based on the interaction preferences for each. 
 
