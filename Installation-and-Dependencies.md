@@ -51,4 +51,4 @@ Chromosome names must match between the size file, the BED files and the FASTA. 
 
 ## Legacy bash version
 
-The original `CRUSH_v1.0` and `CRUSHv1.1` bash scripts remain in the repository. They need bash, bedtools, python3, numpy, scipy, statsmodels, tqdm, hicstraw (for `.hic`) and cooler (for `.mcool`). Use them only if you need `.mcool` input without converting it. To reproduce v1 tracks, use `crush-rs --v1` instead ([CRUSH v1 vs v2](CRUSH-v1-vs-v2)).
+The original `CRUSH_v1.0` and `CRUSHv1.1` bash scripts remain in the repository under `legacy/`. They need bash, bedtools, python3, numpy, scipy, statsmodels, tqdm, hicstraw (for `.hic`) and cooler (for `.mcool`). Use them only if you need `.mcool` input without converting it. To reproduce v1 tracks, use `crush-rs --v1` instead ([CRUSH v1 vs v2](CRUSH-v1-vs-v2)).

@@ -2,7 +2,7 @@
 The file was written by a very old or very new Juicer. Rebuild it with Juicer Tools `pre`.
 
 **I have an `.mcool` file**
-v2 reads `.hic` only. Convert the `.mcool`: export the pairs with `cooler dump --join` and run Juicer Tools `pre` at all the resolutions you need. Alternatively, use the legacy bash `CRUSH_v1.0`.
+v2 reads `.hic` only. Convert the `.mcool`: export the pairs with `cooler dump --join` and run Juicer Tools `pre` at all the resolutions you need. Alternatively, use the legacy bash `legacy/CRUSH_v1.0`.
 
 **`--keepres asked for [...], which the walk never visits`**
 You can only keep resolutions that are on the ladder. The ladder is every resolution in the `.hic` file between `-m` and `-r`, and the error message lists it.

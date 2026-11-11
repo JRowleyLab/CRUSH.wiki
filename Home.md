@@ -1,4 +1,4 @@
-![](https://github.com/JRowleyLab/CRUSH/raw/main/examples/figures/CRUSH_logo.jpg)
+![](https://github.com/JRowleyLab/CRUSH/raw/main/images/logos/CRUSH_logo.jpg)
 
 ## What is CRUSH?
 
