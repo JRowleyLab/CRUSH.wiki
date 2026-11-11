@@ -8,7 +8,19 @@
 
 That is all. Version 2 reads `.hic` files itself. Unlike the bash pipeline, it does not need bedtools, python, numpy, scipy, statsmodels, tqdm, hicstraw or cooler.
 
-## Build
+## Prebuilt binary (Linux x86-64)
+
+The repository includes `crush-rs`, a statically linked binary of the current version. It needs no libraries and runs on any 64-bit Linux, including older cluster systems:
+
+```
+git clone https://github.com/JRowleyLab/CRUSH.git
+cp CRUSH/crush-rs ~/bin/
+crush-rs -h
+```
+
+It runs about 30% slower than a build from source, with identical output.
+
+## Build from source
 
 ```
 git clone https://github.com/JRowleyLab/CRUSH.git
