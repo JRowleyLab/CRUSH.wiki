@@ -1,18 +1,27 @@
-Welcome to the CRUSH wiki!
+![](https://github.com/JRowleyLab/CRUSH/raw/main/examples/figures/CRUSH_logo.jpg)
 
-![](https://github.com/JRowleyLab/CRUSH/blob/main/examples/figures/CRUSH_logo.jpg)
+## What is CRUSH?
 
-### What is CRUSH?
+CRUSH (**C**ompartmental **R**efinement for **U**ltraprecise **S**tratification within **H**i-C) calls A/B compartments in chromatin conformation maps at resolutions down to 1 kb. It has been used on Hi-C, Micro-C and single-cell Hi-C (Dip-C). It needs far less sequencing depth than the eigenvector, which makes kilobase-scale compartments reachable in standard-depth and precious samples. It also gives more consistent calls between Hi-C and Micro-C.
 
-CRUSH (Compartmental Refinement for Ultraprecise Stratification within Hi-C) is a tool that can identify fine-scale compartments in chromatin conformation matrices without the need for high sequencing depth. Compared to the standard eigenvector approach, CRUSH requires only 1/100th the sequencing depth to prodocue compartment calls up essentially fragment-level resolution. Comparison of Hi-C and Micro-C maps also reveals that CRUSH is more consistent across methodologies. It can even be used to call compartments at fine-scale in single-cell Hi-C! CRUSH specializes in identifying fine-scale compartments at high resolutions with significantly lower read depth, which is particularly important for rare or precious samples where deeper sequencing is not feasible.
+## How does CRUSH work?
 
-### How does CRUSH work?
+The eigenvector decomposes the whole contact matrix and reports its largest axis of variance. That axis is not always the compartment axis. CRUSH works differently. For each bin, it measures how strongly the bin interacts with A-type and B-type reference regions. This is the Genomic Interaction (GI) score: positive means A, negative means B.
 
-![](https://github.com/JRowleyLab/CRUSH/blob/main/examples/figures/CRUSHdiag.png)
+1. **Initialisation.** CRUSH starts at the coarsest resolution. It computes the top principal components of the observed/expected Pearson matrix and keeps the component that best matches gene density (high) and low GC (low). PC1 is not used blindly. In parallel, CRUSH also seeds a second run from the `-a` and `-b` annotations (genes, and low-GC bins).
+2. **Resolution walk.** At each resolution stored in the `.hic` file, from coarse to fine, every bin is scored against the current A and B seeds. The seeds are then re-derived from that score. Each finer track is re-centred on the coarser one so that regional structure is kept.
+3. **Reverse pass.** Once the finest resolution has been scored, every resolution is scored again, seeded from that fine result. Information therefore flows both down and back up the ladder.
+4. **Merge and orientation.** The resolutions are merged into one track at the finest resolution. For each chromosome, CRUSH keeps whichever of the two runs (eigenvector-seeded or annotation-seeded) gives the stronger compartments. Chromosomes are oriented so that A is the gene-rich, GC-rich side.
+5. **Compartment check.** CRUSH measures whether the contacts actually support the track it wrote ([Output files](Output-files#compartment-check)).
 
-CRUSH is actually pretty simple! It iteratively walks through resolutions from coarsest to finest so that the coarse-bin compartment status can help inform the finer bins. It is also based on the notion that loci in the A compartment will interact with _loci_ that have features that correlate with A compartment status, and vice-versa for the B compartment. These _initialization states_ can be exceptionally loosely defined. Indeed the defaults use gene annotations and GC content, which loosely correlate with A and B compartments. While walking through each resolution, CRUSH refines the initialization states based on the interaction preferences for each. 
+The final calls do not depend on the starting seeds. GC-only and random initialisations reach the same track. The annotations are needed only to decide which side is A.
 
-CRUSH runs on either .hic (juicer) or .mcool (cooler) files. In the first step, CRUSH examines the resolutions present in data. It then walks through the resolutions, from coarsest to finest, and estimates each bin's interaction preference for initialA vs. initialB. These preferences are calculated by z-scored and distance-normalized contacts. Once CRUSH finishes with one resolution, it will correct the initialization states for the next resolution, thereby each coarse resolution informs the next finest resolution. We also specify that the compartments called at fine resolution, when visualized at coarse resolution, should approximate compartments that were actually called with the coarse bins. It does so by walking along the chromosome and comparing the resultant compartment values across resolutions. 
+## Pages
 
-CRUSH represents an exceptionally useful alternative and overcomes many limitations present in eigenvector-based approaches to compartment identification. 
-
+* [Installation and Dependencies](Installation-and-Dependencies)
+* [Running CRUSH](Running-CRUSH)
+* [Output files](Output-files)
+* [Advanced options](Advanced-options)
+* [CRUSH v1 vs v2](CRUSH-v1-vs-v2)
+* [Single-cell Hi-C](Single-cell-Hi-C)
+* [Troubleshooting](Troubleshooting)
