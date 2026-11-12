@@ -9,19 +9,6 @@
 | Compartment check | none | Printed at the end of every run |
 | Time, 1 kb, 20.3 B contacts | 192 min | 33 min |
 
-## What changed in the algorithm
-
-v2 fixes several behaviours of the bash pipeline. Each one is reproduced deliberately under `--v1`:
-
-* **Sign of B-only bins.** In v1, a bin seen only by B seeds was given a positive contribution. In v2 it is negative.
-* **z-score.** v1 normalised each contact by the *partner* bin's mean and SD. v2 uses the bin's own row.
-* **Overlapping seeds.** In v1, A and B seed sets could overlap, and a seed ending on a bin edge also seeded the next bin. v2 keeps them disjoint.
-* **Seed updates.** v1's re-initialised seeds collapsed back to the original annotation each round. v2 re-derives the seeds from the current score.
-* **Shifter.** v1 declared a coarse-resolution input but never read it, so the shifter was a pure high-pass filter that removed regional signal. v2 re-centres each finer track on the coarser one (`--shifter-mode coarse`).
-* **Reverse pass.** v1 used the sliding window of the current resolution for every coarser resolution. v2 uses each resolution's own window.
-* **Merge.** v1 divided each resolution's score by its bin width before averaging. v2 does not.
-* **Coverage.** v2 drops bins with no coverage instead of scoring them.
-
 ## Which version to use
 
 Use v2 for new analyses. If you are comparing against tracks made with v1 (including those in the first version of the paper), regenerate both sides with the same version rather than mixing versions within one comparison.
