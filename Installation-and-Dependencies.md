@@ -1,10 +1,15 @@
 ## Requirements
 
-| | |
-|---|---|
-| Rust toolchain | 1.81 or newer, to build. Install it from https://rustup.rs |
-| `bedGraphToBigWig` (UCSC) | Optional. If it is on your `PATH`, CRUSH also writes bigWig files. |
-| OS | Linux or macOS |
+There are two ways to get CRUSH:
+
+| | Prebuilt binary | Build from source |
+|---|---|---|
+| Platform | Linux x86-64 (any distribution; statically linked) | Linux, macOS |
+| Needs | Nothing | Rust toolchain 1.81 or newer (https://rustup.rs) |
+| Where | `crush-rs` in the repository, or [Releases](https://github.com/JRowleyLab/CRUSH/releases) | `cargo build --release` |
+| Speed | About 30% slower; identical output | Full speed |
+
+Optional for both: UCSC `bedGraphToBigWig` on your `PATH`. If it is there, CRUSH also writes bigWig files.
 
 That is all. Version 2 reads `.hic` files itself. Unlike the bash pipeline, it does not need bedtools, python, numpy, scipy, statsmodels, tqdm, hicstraw or cooler.
 
