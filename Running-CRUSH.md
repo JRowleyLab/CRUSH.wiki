@@ -1,3 +1,14 @@
+## Try the demo first
+
+The repository includes a small demo: chr20 of a 100M-contact LCL Hi-C map, called at 1 kb in about 10 seconds. It is a quick way to check your installation:
+
+```
+cd CRUSH/demo
+./run_demo.sh
+```
+
+The script runs CRUSH and checks the output against the expected track. See [demo/README.md](https://github.com/JRowleyLab/CRUSH/tree/main/demo).
+
 ## Basic run
 
 ```
